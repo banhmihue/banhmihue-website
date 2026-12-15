@@ -33,6 +33,5 @@ Hosted on Netlify's free tier. See the Netlify site settings for whether it buil
 - **Menu items, descriptions, prices, hours, phone, email, address:** Christine's official printed menu PDF (Nov 2026), pages 1 and 2. One correction: the printed catering menu shows C6 Fried Pork Spring Rolls "200: $20"; Christine confirmed it is $200, and the site shows $200.
 - **About Us text:** the previous banhmihue.ca site (Wayback Machine snapshot, Aug 2026).
 - **Social links:** the previous banhmihue.ca site.
-- **DoorDash order link:** the previous site's "Order Now" page (2025). Used only as a link, never for prices.
 
 Open questions are listed in [CONTENT-TODO.md](CONTENT-TODO.md).
