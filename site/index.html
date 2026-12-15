@@ -198,6 +198,34 @@
       <h2>Catering Menu</h2>
     </div>
 
+    <div class="pdf-menu reveal" id="catering-pdf">
+      <div class="pdf-tabs" role="tablist" aria-label="Catering menu language">
+        <button type="button" class="pdf-tab" role="tab" id="tab-en" aria-controls="panel-en" aria-selected="true">English</button>
+        <button type="button" class="pdf-tab" role="tab" id="tab-vi" aria-controls="panel-vi" aria-selected="false" lang="vi" tabindex="-1">Tiếng Việt</button>
+      </div>
+      <div class="pdf-panel" role="tabpanel" id="panel-en" aria-labelledby="tab-en">
+        <div class="pdf-actions">
+          <a class="btn btn-solid" href="/downloads/catering-menu-en.pdf" target="_blank" rel="noopener">View PDF</a>
+          <a class="btn btn-outline-dark" href="/downloads/catering-menu-en.pdf" download="banh-mi-hue-catering-menu-english.pdf">Download PDF</a>
+        </div>
+        <div class="pdf-pages">
+          <a href="/downloads/catering-menu-en.pdf" target="_blank" rel="noopener"><img src="/assets/catering-menu-en-1.webp" alt="Banh Mi Hue catering menu, English, page 1" width="1400" height="1812" loading="lazy"></a>
+          <a href="/downloads/catering-menu-en.pdf" target="_blank" rel="noopener"><img src="/assets/catering-menu-en-2.webp" alt="Banh Mi Hue catering menu, English, page 2" width="1400" height="1812" loading="lazy"></a>
+        </div>
+      </div>
+      <div class="pdf-panel" role="tabpanel" id="panel-vi" aria-labelledby="tab-vi" lang="vi" hidden>
+        <div class="pdf-actions">
+          <a class="btn btn-solid" href="/downloads/catering-menu-vi.pdf" target="_blank" rel="noopener">Xem PDF</a>
+          <a class="btn btn-outline-dark" href="/downloads/catering-menu-vi.pdf" download="banh-mi-hue-catering-menu-tieng-viet.pdf">Tải PDF</a>
+        </div>
+        <div class="pdf-pages">
+          <a href="/downloads/catering-menu-vi.pdf" target="_blank" rel="noopener"><img src="/assets/catering-menu-vi-1.webp" alt="Thực đơn đãi tiệc Banh Mi Hue, Tiếng Việt, trang 1" width="1400" height="1812" loading="lazy"></a>
+          <a href="/downloads/catering-menu-vi.pdf" target="_blank" rel="noopener"><img src="/assets/catering-menu-vi-2.webp" alt="Thực đơn đãi tiệc Banh Mi Hue, Tiếng Việt, trang 2" width="1400" height="1812" loading="lazy"></a>
+        </div>
+      </div>
+      <noscript><style>.pdf-tabs{display:none}.pdf-panel[hidden]{display:block}</style></noscript>
+    </div>
+
     <div class="catering-layout">
       <div class="reveal">
         <h3>Catering Trays</h3>
@@ -395,6 +423,24 @@
       }
     });
     onScroll();
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".pdf-tab"));
+    function selectTab(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { selectTab(t); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+          selectTab(n); n.focus(); e.preventDefault();
+        }
+      });
+    });
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var items = document.querySelectorAll(".reveal");
     if (reduce || !("IntersectionObserver" in window)) {
