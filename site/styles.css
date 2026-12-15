@@ -112,7 +112,8 @@ h3 { font-size: clamp(1.7rem, 3vw, 2.1rem); }
 .catering-gallery figure { overflow: visible; border-radius: 0; }
 .catering-gallery img, .gallery img { aspect-ratio: 1; object-fit: cover; width: 100%; border-radius: 6px; transition: transform .6s ease; }
 .catering-gallery figure:hover img, .gallery figure:hover img { transform: scale(1.04); }
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.gallery figure { flex: 0 0 calc((100% - 36px) / 3); }
 .cuts-photo { margin: 32px 0 0; }
 .cuts-photo img { border-radius: 6px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
 
@@ -182,7 +183,8 @@ address { font-style: normal; margin: 8px 0 22px; line-height: 1.8; }
   .hero { min-height: 88vh; min-height: 88svh; }
   .hero-actions .btn { flex: 1 1 140px; }
   .contact-list { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gallery { gap: 12px; }
+  .gallery figure { flex-basis: calc((100% - 12px) / 2); }
   .catering-gallery { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .sandwich-gallery { gap: 12px; }
   .map, .map iframe { min-height: 340px; }
@@ -261,3 +263,6 @@ address { font-style: normal; margin: 8px 0 22px; line-height: 1.8; }
 .reviews-actions { margin-top: 32px; }
 @media (max-width: 980px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+/* Section order change: About moved before Menu */
+#gallery { background: var(--cream); }
