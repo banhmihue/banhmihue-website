@@ -236,3 +236,28 @@ address { font-style: normal; margin: 8px 0 22px; line-height: 1.8; }
   .footer-hours-table { margin: 0 auto; text-align: left; }
   .footer-hours-table th { text-align: left; }
 }
+
+/* Google reviews */
+.reviews-summary { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 18px; }
+.reviews-summary[hidden], .reviews-grid[hidden], .reviews-attrib[hidden] { display: none; }
+.reviews-score { font-family: var(--serif); font-size: 2.6rem; line-height: 1; font-weight: 600; }
+.reviews-stars { display: inline-flex; gap: 2px; font-size: 1.15rem; line-height: 1; }
+.reviews-stars .star { color: #d8cfc4; }
+.reviews-stars .star.on { color: #e8a317; }
+.reviews-count { color: var(--muted); font-size: .95rem; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.review-card { background: var(--cream); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.review-author-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.review-author-link:hover .review-name { text-decoration: underline; }
+.review-photo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
+.review-initial { display: inline-flex; align-items: center; justify-content: center; background: var(--red); color: #fff; font-weight: 500; }
+.review-meta { display: flex; flex-direction: column; line-height: 1.35; }
+.review-name { font-weight: 500; }
+.review-time { color: var(--muted); font-size: .85rem; }
+.review-text { margin: 0; color: #3d3632; font-size: .97rem; line-height: 1.65; white-space: pre-line; }
+.review-more { background: none; border: 0; padding: 0; color: var(--red); font: inherit; cursor: pointer; text-decoration: underline; }
+.review-source { margin-top: auto; font-size: .82rem; color: var(--muted); }
+.reviews-attrib { display: flex; align-items: center; justify-content: center; gap: 8px; color: #5f6368; font-size: .9rem; margin: 26px 0 0; }
+.reviews-actions { margin-top: 32px; }
+@media (max-width: 980px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .reviews-grid { grid-template-columns: 1fr; } }

@@ -359,6 +359,26 @@
   </div>
 </section>
 
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Google Reviews</p>
+      <h2>What Our Customers Say</h2>
+      <div class="reviews-summary" id="reviews-summary" hidden>
+        <span class="reviews-score" id="reviews-score"></span>
+        <span class="reviews-stars" id="reviews-stars" role="img" aria-label=""></span>
+        <span class="reviews-count" id="reviews-count"></span>
+      </div>
+    </div>
+    <div class="reviews-grid" id="reviews-grid" hidden></div>
+    <p class="reviews-attrib" id="reviews-attrib" hidden><span class="g-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.5.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4.1-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4.1 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg></span> Reviews from Google</p>
+    <div class="hero-actions reviews-actions reveal">
+      <a class="btn btn-solid" id="reviews-all" href="https://www.google.com/maps/search/?api=1&amp;query=Banh+Mi+Hue%2C+127+MacNab+St+N+Unit+2%2C+Hamilton%2C+ON+L8R+2B5" target="_blank" rel="noopener">See all reviews on Google</a>
+      <a class="btn btn-outline-dark" id="reviews-write" href="https://search.google.com/local/writereview?placeid=ChIJy9qWCsGbLIgRo0j59bHwyO0" target="_blank" rel="noopener">Leave a review</a>
+    </div>
+  </div>
+</section>
+
 <section class="section section-cream" id="contact">
   <div class="wrap contact-wrap reveal">
     <p class="eyebrow">Get in Touch</p>
@@ -476,6 +496,130 @@
       items.forEach(function (el) { io.observe(el); });
     }
   })();
+</script>
+
+<script>
+(function () {
+  var grid = document.getElementById("reviews-grid");
+  if (!grid || !window.fetch) return;
+  var LIMIT = 260;
+  function stars(n, label) {
+    var el = document.createElement("span");
+    el.className = "reviews-stars";
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", label);
+    for (var i = 1; i <= 5; i++) {
+      var s = document.createElement("span");
+      s.setAttribute("aria-hidden", "true");
+      s.className = i <= Math.round(n) ? "star on" : "star";
+      s.textContent = "\u2605";
+      el.appendChild(s);
+    }
+    return el;
+  }
+  function card(r) {
+    var art = document.createElement("article");
+    art.className = "review-card";
+    var head = document.createElement("div");
+    head.className = "review-author";
+    var link = document.createElement(r.authorUri ? "a" : "span");
+    if (r.authorUri) { link.href = r.authorUri; link.target = "_blank"; link.rel = "noopener nofollow"; }
+    link.className = "review-author-link";
+    if (r.photoUri) {
+      var img = document.createElement("img");
+      img.src = r.photoUri; img.alt = ""; img.width = 44; img.height = 44; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+      img.className = "review-photo";
+      img.addEventListener("error", function () { img.replaceWith(initial(r.author)); });
+      link.appendChild(img);
+    } else {
+      link.appendChild(initial(r.author));
+    }
+    var meta = document.createElement("span");
+    meta.className = "review-meta";
+    var name = document.createElement("span");
+    name.className = "review-name";
+    name.textContent = r.author;
+    meta.appendChild(name);
+    if (r.relativeTime) {
+      var t = document.createElement("span");
+      t.className = "review-time";
+      t.textContent = r.relativeTime;
+      meta.appendChild(t);
+    }
+    link.appendChild(meta);
+    head.appendChild(link);
+    art.appendChild(head);
+    if (typeof r.rating === "number") art.appendChild(stars(r.rating, r.rating + " out of 5 stars"));
+    if (r.text) {
+      var p = document.createElement("p");
+      p.className = "review-text";
+      if (r.text.length > LIMIT) {
+        var cut = r.text.slice(0, LIMIT).replace(/\s+\S*$/, "");
+        var shortSpan = document.createElement("span");
+        shortSpan.textContent = cut + "\u2026 ";
+        var fullSpan = document.createElement("span");
+        fullSpan.textContent = r.text;
+        fullSpan.hidden = true;
+        var more = document.createElement("button");
+        more.type = "button";
+        more.className = "review-more";
+        more.textContent = "Read more";
+        more.setAttribute("aria-expanded", "false");
+        more.addEventListener("click", function () {
+          var open = fullSpan.hidden;
+          fullSpan.hidden = !open;
+          shortSpan.hidden = open;
+          more.textContent = open ? "Read less" : "Read more";
+          more.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        p.appendChild(shortSpan); p.appendChild(fullSpan); p.appendChild(more);
+      } else {
+        p.textContent = r.text;
+      }
+      art.appendChild(p);
+    }
+    if (r.googleMapsUri) {
+      var src = document.createElement("a");
+      src.className = "review-source";
+      src.href = r.googleMapsUri; src.target = "_blank"; src.rel = "noopener nofollow";
+      src.textContent = "View on Google Maps";
+      art.appendChild(src);
+    }
+    return art;
+  }
+  function initial(name) {
+    var d = document.createElement("span");
+    d.className = "review-photo review-initial";
+    d.setAttribute("aria-hidden", "true");
+    d.textContent = (name || "G").trim().charAt(0).toUpperCase();
+    return d;
+  }
+  fetch("/api/reviews", { headers: { Accept: "application/json" } })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) {
+      if (!data || !data.ok) return;
+      if (data.googleMapsUri) document.getElementById("reviews-all").href = data.googleMapsUri;
+      if (data.placeId) document.getElementById("reviews-write").href = "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(data.placeId);
+      if (typeof data.rating === "number") {
+        var sum = document.getElementById("reviews-summary");
+        document.getElementById("reviews-score").textContent = data.rating.toFixed(1);
+        var st = stars(data.rating, data.rating.toFixed(1) + " out of 5 stars");
+        document.getElementById("reviews-stars").replaceWith(st);
+        st.id = "reviews-stars";
+        if (typeof data.userRatingCount === "number") {
+          document.getElementById("reviews-count").textContent = data.userRatingCount.toLocaleString("en-CA") + " Google reviews";
+        }
+        sum.hidden = false;
+      }
+      var list = Array.isArray(data.reviews) ? data.reviews.slice(0, 5) : [];
+      if (list.length) {
+        list.forEach(function (r) { grid.appendChild(card(r)); });
+        grid.hidden = false;
+        document.getElementById("reviews-attrib").hidden = false;
+      }
+    })
+    .catch(function () {});
+})();
 </script>
 </body>
 </html>
