@@ -83,7 +83,9 @@ h3 { font-size: clamp(1.7rem, 3vw, 2.1rem); }
 /* Menu */
 .menu-grid, .catering-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
 .menu-grid > *, .catering-layout > * { min-width: 0; }
-.menu-cat h3, .catering-layout h3 { padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 8px; }
+.menu-cat h2, .catering-layout h2, .visit-info h2 { font-size: clamp(1.7rem, 3vw, 2.1rem); }
+.menu-cat h2, .catering-layout h2 { padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 8px; }
+h3.menu-sub { line-height: inherit; }
 .menu-sub { font-family: var(--sans); font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin: 30px 0 6px; }
 .menu-list { list-style: none; margin: 0; padding: 0; }
 .menu-list li { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }

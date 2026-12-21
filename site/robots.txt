@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.banhmihue.ca/sitemap.xml
+Sitemap: https://banhmihue.ca/sitemap.xml
